@@ -164,7 +164,7 @@ in `_query.json`; a changed split rewrites `raw/` locally on the next run, witho
 Downloads made with an earlier layout (one folder per check interval), or stored with another
 `parquet_split`, are rewritten locally on the next run, without downloading.
 
-**`_query.json` / `_query.html`**, as `pro_fetch()` writes `_query.json` + `_query_oql.html`
+**`_query.json` / `_query.html`**, as `pro_fetch()` writes `_query.json` + `_query.html`
 and `pro_collection()` writes `_collection.json`. One file replaces zenodo-openalex-collection's
 `zenodo_changes.json` and `zenodo_recheck.json`:
 
