@@ -1,5 +1,3 @@
-`%||%` <- function(x, y) if (is.null(x)) y else x
-
 # The source spec: what zenodo_fetch() downloads, built from its arguments and stored in
 # _query.json. Exactly one of `community`, `query` or `ids`. Plays the role of the `cfg`
 # entry of zenodo-openalex-collection's config.yml.
