@@ -1,5 +1,7 @@
 # openalexImportZenodo 0.0.0.9000
 
+* Agent skill `openalex-importzenodo` in `inst/skills` (STANDARD P11, openalexPro/openalexPro_Ecosystem#7); install it with `openalexEcosystemCore::skill_install(which = "packages")`.
+
 * **Breaking:** argument names follow STANDARD P10 (openalexPro/openalexPro_Ecosystem#8):
   `zenodo_as_corpus(output)` and `zenodo_example_corpus(output)` (were `out`).
 
