@@ -1,5 +1,7 @@
 # openalexImportZenodo 0.0.0.9000
 
+* Requires R >= 4.5, the ecosystem minimum (openalexPro/openalexPro_Ecosystem#8).
+
 * Imports `openalexEcosystemCore` (the renamed `openalexStandard`; openalexPro/openalexPro_Ecosystem#8).
 
 * Follows the openalexPro ecosystem standard (STANDARD.md 0.1;
