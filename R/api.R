@@ -4,13 +4,6 @@
 # outside of it, eco_key("openalexImportZenodo").
 .token <- new.env()
 zenodo_token <- function() .token$key %||% openalexEcosystemCore::eco_key("openalexImportZenodo") %||% ""
-check_api_key <- function(api_key) {
-  if (!is.null(api_key) && (!is.character(api_key) || length(api_key) != 1 || is.na(api_key))) {
-    stop("`api_key` must be NULL or a single string.", call. = FALSE)
-  }
-  api_key %||% ""
-}
-
 # Requests sent in this R session (reported in _query.json).
 zenodo_requests <- local({
   n <- 0

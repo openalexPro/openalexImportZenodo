@@ -109,7 +109,7 @@ zenodo_fetch <- function(community = NULL, query = NULL, ids = NULL, communities
                          api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")) {
   check_name(name)
   prev_key <- .token$key
-  .token$key <- check_api_key(api_key)
+  .token$key <- openalexEcosystemCore::eco_check_key(api_key, "openalexImportZenodo", required = FALSE) %||% ""
   on.exit(.token$key <- prev_key, add = TRUE)
   dir <- file.path(project_folder, "raw", name)
   rec_file <- file.path(dir, "_query.json")
