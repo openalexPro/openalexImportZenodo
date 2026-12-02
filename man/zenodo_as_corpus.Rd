@@ -4,20 +4,20 @@
 \alias{zenodo_as_corpus}
 \title{Copy the corpus of some sources to another folder}
 \usage{
-zenodo_as_corpus(project_folder, out, name = NULL)
+zenodo_as_corpus(project_folder, output, name = NULL)
 }
 \arguments{
 \item{project_folder}{Project folder.}
 
-\item{out}{Output folder, not inside \code{project_folder}.}
+\item{output}{Output folder, not inside \code{project_folder}.}
 
 \item{name}{Names of the sources; \code{NULL} for all built sources.}
 }
 \value{
-Invisibly, \code{out}.
+Invisibly, \code{output}.
 }
 \description{
 Copies \verb{corpus/query=<name>/} and \verb{links/query=<name>/} of the given sources to
-\verb{out/corpus/} and \verb{out/links/}, e.g. to serve a subset with openalexAPI or to combine it
+\verb{output/corpus/} and \verb{output/links/}, e.g. to serve a subset with openalexAPI or to combine it
 with other corpora.
 }

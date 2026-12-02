@@ -428,7 +428,7 @@ zenodo_fetch(community = , query = , ids = , ..., select = NULL, project_folder,
                                             # corpus + links, like pro_fetch(): usable after each call
                                             # (the build, zenodo_build(), is internal: decided 2026-11-26)
 zenodo_update(project_folder, name = NULL)  # zenodo_fetch() with the stored arguments
-zenodo_as_corpus(project_folder, out, name = NULL, ...)  # subset export, as policy_as_corpus()
+zenodo_as_corpus(project_folder, output, name = NULL, ...)  # subset export, as policy_as_corpus()
 zenodo_links(project_folder, name = NULL, origin = NULL, target = NULL, link_type = NULL)
                                             # the link table, filtered as /links?filter=…
 zenodo_download_files(project_folder, ids, pattern = "\\.pdf$")  # on request

@@ -4,10 +4,10 @@
 \alias{zenodo_example_corpus}
 \title{Write a small example corpus (openalexPro ecosystem standard, P7)}
 \usage{
-zenodo_example_corpus(out = tempfile())
+zenodo_example_corpus(output = tempfile())
 }
 \arguments{
-\item{out}{Project folder to write into.}
+\item{output}{Project folder to write into.}
 }
 \value{
 The path of the corpus folder.
@@ -16,7 +16,7 @@ The path of the corpus folder.
 Builds a corpus from the stored records of seven deposits of the IPBES Zenodo
 community shipped with the package (\verb{inst/extdata/example/}), offline and
 through the same code as \code{\link[=zenodo_fetch]{zenodo_fetch()}} uses (the internal \code{zenodo_build()}): the corpus
-in \verb{out/corpus/query=example/} and the link table in \verb{out/links/query=example/}.
+in \verb{output/corpus/query=example/} and the link table in \verb{output/links/query=example/}.
 The deposits cite each other, have several versions, and link to DOIs,
 a handle and an ISBN outside the corpus.
 }

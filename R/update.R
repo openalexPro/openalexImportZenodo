@@ -36,18 +36,18 @@ zenodo_names <- function(project_folder) {
 #' Copy the corpus of some sources to another folder
 #'
 #' Copies `corpus/query=<name>/` and `links/query=<name>/` of the given sources to
-#' `out/corpus/` and `out/links/`, e.g. to serve a subset with openalexAPI or to combine it
+#' `output/corpus/` and `output/links/`, e.g. to serve a subset with openalexAPI or to combine it
 #' with other corpora.
 #'
 #' @param project_folder Project folder.
-#' @param out Output folder, not inside `project_folder`.
+#' @param output Output folder, not inside `project_folder`.
 #' @param name Names of the sources; `NULL` for all built sources.
-#' @return Invisibly, `out`.
+#' @return Invisibly, `output`.
 #' @export
-zenodo_as_corpus <- function(project_folder, out, name = NULL) {
+zenodo_as_corpus <- function(project_folder, output, name = NULL) {
   # the selection has its own data, so its own fingerprint (D5)
-  openalexEcosystemCore::eco_copy_partitions(project_folder, out, name, skip_missing = TRUE,
+  openalexEcosystemCore::eco_copy_partitions(project_folder, output, name, skip_missing = TRUE,
                                              marker = write_dataset_marker,
                                              hint = "run zenodo_fetch() first.")
-  invisible(out)
+  invisible(output)
 }

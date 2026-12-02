@@ -1,5 +1,8 @@
 # openalexImportZenodo 0.0.0.9000
 
+* **Breaking:** argument names follow STANDARD P10 (openalexPro/openalexPro_Ecosystem#8):
+  `zenodo_as_corpus(output)` and `zenodo_example_corpus(output)` (were `out`).
+
 * Uses the shared helpers of openalexEcosystemCore (openalexPro/openalexPro_Ecosystem#8).
   `_query.json` records the package version as `writer: "openalexImportZenodo <version>"`
   (was the field `openalexImportZenodo`); `name` is checked by `eco_check_name()`, which also
