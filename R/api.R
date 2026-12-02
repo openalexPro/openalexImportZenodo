@@ -1,38 +1,9 @@
 # Copied from zenodo-openalex-collection (R/api_key.R, R/zenodo_get.R); adapted.
 
-#' Zenodo token
-#'
-#' The default `api_key` of [zenodo_fetch()] and [zenodo_update()], looked up as
-#' `openalexPro::pro_api_key()` does, in this order:
-#'
-#' 1. the R option `openalexImportZenodo$api_key`
-#'    (`options(openalexImportZenodo = list(api_key = "..."))`);
-#' 2. the environment variable `openalexImportZenodo.api_key`;
-#' 3. the system keyring entry `API_zenodo` (if the keyring package is installed).
-#'
-#' A token (no scopes needed, from <https://zenodo.org/account/settings/applications>)
-#' allows 100 instead of 25 records per request.
-#'
-#' @return The token, or `NULL` if none is found.
-#' @examples
-#' \dontrun{
-#' keyring::key_set("API_zenodo")
-#' zenodo_api_key()
-#' }
-#' @export
-zenodo_api_key <- function() {
-  key <- getOption("openalexImportZenodo")$api_key
-  if (is.null(key) || !nzchar(key)) key <- Sys.getenv("openalexImportZenodo.api_key")
-  if (!nzchar(key) && requireNamespace("keyring", quietly = TRUE)) {
-    key <- tryCatch(keyring::key_get("API_zenodo"), error = function(e) "")
-  }
-  if (nzchar(key)) key
-}
-
 # Token for zenodo_get(): zenodo_fetch() sets `.token$key` for its run ("" = anonymous);
-# outside of it, zenodo_api_key().
+# outside of it, eco_key("openalexImportZenodo").
 .token <- new.env()
-zenodo_token <- function() .token$key %||% zenodo_api_key() %||% ""
+zenodo_token <- function() .token$key %||% openalexEcosystemCore::eco_key("openalexImportZenodo") %||% ""
 check_api_key <- function(api_key) {
   if (!is.null(api_key) && (!is.character(api_key) || length(api_key) != 1 || is.na(api_key))) {
     stop("`api_key` must be NULL or a single string.", call. = FALSE)

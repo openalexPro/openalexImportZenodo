@@ -77,8 +77,11 @@
 #'   not download time.
 #' @param project_folder Project folder.
 #' @param name Name of the source within the project folder.
-#' @param api_key Zenodo token (no scopes needed); default [zenodo_api_key()]. `NULL` or
-#'   `""`: anonymous. Used only for this call, never stored.
+#' @param api_key Zenodo token (no scopes needed). Default: the key in the keyring entry
+#'   named by the `api_key` setting (`"API_zenodo"`; store it with
+#'   `keyring::key_set("API_zenodo")`, choose another entry with
+#'   `openalexEcosystemCore::eco_set("openalexImportZenodo", api_key = "<entry>")`).
+#'   `NULL` or `""`: anonymous. Used only for this call, never stored.
 #' @param full Download everything again; also needed to change the arguments of `name`.
 #' @param versions `"latest"`: one row per deposit, from its newest version; `"all"`: one
 #'   row per version, `id` = `zenodo:<record ID>`. Links are always between deposits.
@@ -103,7 +106,7 @@ zenodo_fetch <- function(community = NULL, query = NULL, ids = NULL, communities
                          recheck_interval = NULL, recheck_per_run = NULL, select = NULL,
                          project_folder, name = "zenodo", full = FALSE,
                          versions = NULL, stats = NULL, parquet_split = NULL,
-                         api_key = zenodo_api_key()) {
+                         api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")) {
   check_name(name)
   prev_key <- .token$key
   .token$key <- check_api_key(api_key)

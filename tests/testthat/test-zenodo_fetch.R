@@ -213,10 +213,9 @@ test_that("api_key is used for the call only and never stored", {
   expect_error(zenodo_fetch(community = "c", project_folder = pf, api_key = 1), "api_key")
 })
 
-test_that("zenodo_api_key() looks up option, then env var, as pro_api_key()", {
-  withr::local_options(openalexImportZenodo = list(api_key = "from-option"))
-  withr::local_envvar(openalexImportZenodo.api_key = "from-env")
-  expect_equal(zenodo_api_key(), "from-option")
-  withr::local_options(openalexImportZenodo = NULL)
-  expect_equal(zenodo_api_key(), "from-env")
+test_that("the api_key setting names the keyring entry", {
+  withr::local_envvar(OPENALEXIMPORTZENODO_API_KEY = NA)
+  expect_equal(openalexEcosystemCore::eco_get("openalexImportZenodo", "api_key"), "API_zenodo")
+  Sys.setenv(OPENALEXIMPORTZENODO_API_KEY = "my_entry")
+  expect_equal(openalexEcosystemCore::eco_get("openalexImportZenodo", "api_key"), "my_entry")
 })

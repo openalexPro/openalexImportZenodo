@@ -1,5 +1,12 @@
 # openalexImportZenodo 0.0.0.9000
 
+* Breaking: the API key now comes from the openalexEcosystemCore settings: the `api_key`
+  setting is the name of the keyring entry (default `"API_zenodo"`); change it with
+  `openalexEcosystemCore::eco_set("openalexImportZenodo", api_key = "<entry>")` (on CI use
+  `R_KEYRING_BACKEND=env`). `zenodo_api_key()` is removed; the option
+  `openalexImportZenodo$api_key` and the environment variable `openalexImportZenodo.api_key`
+  are no longer read (openalexPro/openalexPro_Ecosystem#8).
+
 * Requires R >= 4.5, the ecosystem minimum (openalexPro/openalexPro_Ecosystem#8).
 
 * Imports `openalexEcosystemCore` (the renamed `openalexStandard`; openalexPro/openalexPro_Ecosystem#8).

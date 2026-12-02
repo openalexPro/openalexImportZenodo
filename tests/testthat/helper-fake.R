@@ -78,7 +78,8 @@ fake_zenodo <- function(hits) {
 # Use the fake for the rest of the calling test.
 local_fake_zenodo <- function(hits, env = parent.frame()) {
   z <- fake_zenodo(hits)
-  testthat::local_mocked_bindings(zenodo_get = z$get, zenodo_api_key = function() NULL, .env = env)
+  testthat::local_mocked_bindings(zenodo_get = z$get, .env = env)
+  testthat::local_mocked_bindings(eco_key = function(...) NULL, .package = "openalexEcosystemCore", .env = env)
   z
 }
 

@@ -11,7 +11,7 @@
 #' @return Invisibly, the names of the sources updated.
 #' @export
 zenodo_update <- function(project_folder, name = NULL, interval = NULL,
-                          api_key = zenodo_api_key()) {
+                          api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")) {
   name <- name %||% zenodo_names(project_folder)
   for (n in name) {
     rec_file <- file.path(project_folder, "raw", n, "_query.json")

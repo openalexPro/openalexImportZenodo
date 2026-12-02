@@ -34,10 +34,10 @@ pak::pak("openalexPro/openalexImportZenodo@dev")
 A Zenodo token (no scopes needed, from
 [zenodo.org/account/settings/applications](https://zenodo.org/account/settings/applications))
 allows 100 instead of 25 records per request. `zenodo_fetch()` and `zenodo_update()` take it as
-`api_key`; the default, `zenodo_api_key()`, reads, as `openalexPro::pro_api_key()` does,
-the R option `openalexImportZenodo$api_key`, the environment variable
-`openalexImportZenodo.api_key` or the keyring entry `API_zenodo`
-(`keyring::key_set("API_zenodo")`). `api_key = NULL` downloads anonymously.
+`api_key`; the default reads the keyring entry named by the `api_key` setting of
+openalexEcosystemCore, `API_zenodo` (`keyring::key_set("API_zenodo")`); choose another entry
+with `openalexEcosystemCore::eco_set("openalexImportZenodo", api_key = "<entry>")` or the
+environment variable `OPENALEXIMPORTZENODO_API_KEY`. `api_key = NULL` downloads anonymously.
 
 ## Use
 
