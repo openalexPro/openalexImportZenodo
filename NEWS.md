@@ -1,5 +1,7 @@
 # openalexImportZenodo 0.0.0.9000
 
+* Follows STANDARD 0.2 (openalexPro/openalexPro_Ecosystem#8): OpenAlex IDs are bare (`W…`). This package writes no OpenAlex IDs, so only `Config/openalexPro/standard` and the `standard` field of `_dataset.json` change.
+
 * Breaking: the API key now comes from the openalexEcosystemCore settings: the `api_key`
   setting is the name of the keyring entry (default `"API_zenodo"`); change it with
   `openalexEcosystemCore::eco_set("openalexImportZenodo", api_key = "<entry>")` (on CI use
