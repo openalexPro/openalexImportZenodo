@@ -1,5 +1,11 @@
 # openalexImportZenodo 0.0.0.9000
 
+* Uses the shared helpers of openalexEcosystemCore (openalexPro/openalexPro_Ecosystem#8).
+  `_query.json` records the package version as `writer: "openalexImportZenodo <version>"`
+  (was the field `openalexImportZenodo`); `name` is checked by `eco_check_name()`, which also
+  rejects Windows device names such as `con` and names ending in `.` (L3); requests also honour
+  a `Retry-After` header.
+
 * Follows STANDARD 0.2 (openalexPro/openalexPro_Ecosystem#8): OpenAlex IDs are bare (`W…`). This package writes no OpenAlex IDs, so only `Config/openalexPro/standard` and the `standard` field of `_dataset.json` change.
 
 * Breaking: the API key now comes from the openalexEcosystemCore settings: the `api_key`

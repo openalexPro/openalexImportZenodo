@@ -3,7 +3,7 @@
 # settings: as in raw/<name>/_query.json. Returns, invisibly, the corpus and link folders.
 zenodo_build <- function(project_folder, name = "zenodo", versions = NULL, stats = NULL,
                          parquet_split = NULL) {
-  check_name(name)
+  openalexEcosystemCore::eco_check_name(name)
   raw <- file.path(project_folder, "raw", name)
   if (!length(stored_files(raw))) {
     stop("No records for `", name, "` in ", raw, "; run zenodo_fetch() first.", call. = FALSE)
@@ -140,8 +140,7 @@ write_split <- function(con, sql, out, split, order = NULL, extra = character())
   if (!dir.exists(tmp)) dir.create(tmp) # no rows
   extra <- extra[file.exists(extra)]
   file.copy(extra, tmp, overwrite = TRUE)
-  unlink(out, recursive = TRUE)
-  if (!file.rename(tmp, out)) stop("Could not write ", out, call. = FALSE)
+  openalexEcosystemCore::eco_replace_file(tmp, out)
   out
 }
 

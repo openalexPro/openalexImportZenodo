@@ -107,7 +107,7 @@ zenodo_fetch <- function(community = NULL, query = NULL, ids = NULL, communities
                          project_folder, name = "zenodo", full = FALSE,
                          versions = NULL, stats = NULL, parquet_split = NULL,
                          api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")) {
-  check_name(name)
+  openalexEcosystemCore::eco_check_name(name)
   prev_key <- .token$key
   .token$key <- openalexEcosystemCore::eco_check_key(api_key, "openalexImportZenodo", required = FALSE) %||% ""
   on.exit(.token$key <- prev_key, add = TRUE)
@@ -136,7 +136,7 @@ zenodo_fetch <- function(community = NULL, query = NULL, ids = NULL, communities
          call. = FALSE)
   }
   started <- Sys.time()
-  requests <- zenodo_requests()
+  requests <- openalexEcosystemCore::eco_requests("zenodo")
   if (!is.null(cfg$ids)) {
     cfg$parents <- if (!full && !is.null(old$source$parents)) old$source$parents else zenodo_resolve_ids(cfg$ids)
   }
@@ -173,15 +173,14 @@ zenodo_fetch <- function(community = NULL, query = NULL, ids = NULL, communities
     zenodo_web_url = zenodo_web_url(cfg),
     records = nrow(d),
     deposits = length(unique(d$conceptrecid)),
-    requests = zenodo_requests() - requests,
+    requests = openalexEcosystemCore::eco_requests("zenodo") - requests,
     started = format(started, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
     finished = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
     updated_watermark = format(started, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
     recheck_last = attr(changed, "recheck_last"),
     check = list(interval = cfg$interval, changed = changed$bucket),
     last_change = change %||% old$last_change,
-    build = list(versions = versions, stats = stats, parquet_split = split),
-    openalexImportZenodo = as.character(utils::packageVersion("openalexImportZenodo"))
+    build = list(versions = versions, stats = stats, parquet_split = split)
   )
   write_query_record(rec, dir)
   if (!nrow(d)) { # nothing on Zenodo (any more): no corpus
@@ -190,12 +189,6 @@ zenodo_fetch <- function(community = NULL, query = NULL, ids = NULL, communities
     return(invisible(NULL))
   }
   zenodo_build(project_folder, name, versions = versions, stats = stats, parquet_split = split)
-}
-
-check_name <- function(name) {
-  if (!(is.character(name) && length(name) == 1 && grepl("^[A-Za-z0-9][A-Za-z0-9_.-]*$", name))) {
-    stop("`name` must be one word of letters, digits, `_`, `.` or `-`.", call. = FALSE)
-  }
 }
 
 # The fields that define what is downloaded (everything but the resolved `parents`).
@@ -207,18 +200,15 @@ same_source <- function(a, b) {
 }
 
 write_query_record <- function(rec, dir) {
-  jsonlite::write_json(rec, file.path(dir, "_query.json"), auto_unbox = TRUE, pretty = TRUE,
-                       null = "null", digits = NA)
-  writeLines(query_html(rec, zenodo_part_counts(dir)), file.path(dir, "_query.html"))
+  rec$openalexImportZenodo <- NULL # old records: now `writer`
+  rec$writer <- paste("openalexImportZenodo", utils::packageVersion("openalexImportZenodo"))
+  openalexEcosystemCore::eco_write_query_json(rec, dir, query_html(rec, zenodo_part_counts(dir)),
+                                              package = "openalexImportZenodo")
 }
 
 # A readable, self-contained page of the query record.
 query_html <- function(rec, counts) {
-  esc <- function(x) {
-    x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
-    x <- gsub("<", "&lt;", x, fixed = TRUE)
-    gsub(">", "&gt;", x, fixed = TRUE)
-  }
+  esc <- openalexEcosystemCore::eco_html_escape
   row <- function(k, v) sprintf("<tr><th>%s</th><td>%s</td></tr>", esc(k), v)
   s <- rec$source
   src <- c(
@@ -255,5 +245,5 @@ query_html <- function(rec, counts) {
     "<h1>Zenodo query</h1>", "<h2>Source</h2><table>", src, "</table>",
     "<h2>Run</h2><table>", run, "</table>",
     "<h2>Stored records</h2><table><tr><th>Folder</th><th>Records</th></tr>", iv, "</table>",
-    sprintf("<p>openalexImportZenodo %s</p></body></html>", esc(rec$openalexImportZenodo)))
+    sprintf("<p>%s</p></body></html>", esc(rec$writer)))
 }

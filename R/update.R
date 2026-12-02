@@ -45,38 +45,9 @@ zenodo_names <- function(project_folder) {
 #' @return Invisibly, `out`.
 #' @export
 zenodo_as_corpus <- function(project_folder, out, name = NULL) {
-  if (startsWith(paste0(real_path(out), "/"), paste0(real_path(project_folder), "/"))) {
-    stop("`out` must not be inside `project_folder`.", call. = FALSE)
-  }
-  built <- sub("^query=", "", list.dirs(file.path(project_folder, "corpus"), recursive = FALSE,
-                                       full.names = FALSE))
-  name <- name %||% built
-  if (length(miss <- setdiff(name, built))) {
-    stop("Not built: ", toString(miss), "; run zenodo_fetch() first.", call. = FALSE)
-  }
-  for (part in c("corpus", "links")) {
-    for (n in name) {
-      from <- file.path(project_folder, part, paste0("query=", n))
-      if (!dir.exists(from)) next
-      to <- file.path(out, part)
-      dir.create(to, recursive = TRUE, showWarnings = FALSE)
-      unlink(file.path(to, basename(from)), recursive = TRUE)
-      file.copy(from, to, recursive = TRUE)
-    }
-  }
   # the selection has its own data, so its own fingerprint (D5)
-  if (dir.exists(file.path(out, "corpus"))) write_dataset_marker(file.path(out, "corpus"))
+  openalexEcosystemCore::eco_copy_partitions(project_folder, out, name, skip_missing = TRUE,
+                                             marker = write_dataset_marker,
+                                             hint = "run zenodo_fetch() first.")
   invisible(out)
-}
-
-# Absolute path with symlinks resolved, also for paths that don't exist yet (/tmp -> /private/tmp).
-# Copied from openalexImportPolicy (R/corpus.R).
-real_path <- function(p) {
-  p <- path.expand(p)
-  rest <- character()
-  while (!file.exists(p) && dirname(p) != p) {
-    rest <- c(basename(p), rest)
-    p <- dirname(p)
-  }
-  paste(c(normalizePath(p, winslash = "/"), rest), collapse = "/")
 }
