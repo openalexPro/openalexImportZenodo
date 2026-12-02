@@ -1,7 +1,7 @@
 test_that("the example corpus follows the ecosystem standard", {
-  skip_if_not_installed("openalexStandard")
+  skip_if_not_installed("openalexEcosystemCore")
   corpus <- zenodo_example_corpus(withr::local_tempdir())
-  openalexStandard::expect_compliant_corpus(corpus, api = FALSE)
+  openalexEcosystemCore::expect_compliant_corpus(corpus, api = FALSE)
 })
 
 test_that("openalexAPI can serve the example corpus", {

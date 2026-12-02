@@ -22,7 +22,7 @@ Imports:
     duckdb,
     httr2,
     jsonlite,
-    openalexStandard,
+    openalexEcosystemCore,
     stats,
     utils
 Suggests:
@@ -32,7 +32,7 @@ Suggests:
     withr
 Remotes:
     openalexPro/openalexAPI,
-    openalexStandard=openalexPro/openalexPro_Ecosystem/pkg/openalexStandard
+    openalexEcosystemCore=openalexPro/openalexPro_Ecosystem/pkg/openalexEcosystemCore
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1
 Config/openalexPro/standard: 0.1

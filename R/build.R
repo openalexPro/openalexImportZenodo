@@ -98,7 +98,7 @@ zenodo_build <- function(project_folder, name = "zenodo", versions = NULL, stats
 # `_dataset.json` of the corpus folder (openalexPro ecosystem standard, D1-D5): who wrote it,
 # how its ids look, and the fingerprint of the data. Written after the data; deterministic.
 write_dataset_marker <- function(dir) {
-  openalexStandard::write_dataset_json(
+  openalexEcosystemCore::write_dataset_json(
     dir, "openalexImportZenodo", utils::packageVersion("openalexImportZenodo"), prefix = "zenodo",
     id_format = "zenodo:<conceptrecid, or recid with versions = 'all'>")
 }

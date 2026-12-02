@@ -1,5 +1,7 @@
 # openalexImportZenodo 0.0.0.9000
 
+* Imports `openalexEcosystemCore` (the renamed `openalexStandard`; openalexPro/openalexPro_Ecosystem#8).
+
 * Follows the openalexPro ecosystem standard (STANDARD.md 0.1;
   openalexPro/openalexPro_Ecosystem#6): the corpus folder gets a `_dataset.json` (writer,
   prefix `zenodo`, `id_format`, data fingerprint; written with openalexStandard, now in Imports), and `zenodo_example_corpus()` builds a small corpus offline
