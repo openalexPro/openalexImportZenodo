@@ -10,3 +10,5 @@
 ^data-raw$
 ^CLAUDE\.md$
 ^ipbes_zenodo$
+^air\.toml$
+^jarl\.toml$

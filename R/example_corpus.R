@@ -16,7 +16,14 @@
 #' list.files(corpus, recursive = TRUE)
 zenodo_example_corpus <- function(output = tempfile()) {
   dir.create(file.path(output, "raw"), recursive = TRUE, showWarnings = FALSE)
-  src <- system.file("extdata", "example", "raw", "example", package = "openalexImportZenodo", mustWork = TRUE)
+  src <- system.file(
+    "extdata",
+    "example",
+    "raw",
+    "example",
+    package = "openalexImportZenodo",
+    mustWork = TRUE
+  )
   file.copy(src, file.path(output, "raw"), recursive = TRUE)
   suppressMessages(zenodo_build(output, "example"))
   file.path(output, "corpus")

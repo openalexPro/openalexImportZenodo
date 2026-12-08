@@ -7,5 +7,8 @@ test_that("the example corpus follows the ecosystem standard", {
 test_that("openalexAPI can serve the example corpus", {
   skip_if_not_installed("openalexAPI")
   corpus <- zenodo_example_corpus(withr::local_tempdir())
-  expect_no_error(openalexAPI::prepare_corpus(corpus, cache_dir = withr::local_tempdir()))
+  expect_no_error(openalexAPI::prepare_corpus(
+    corpus,
+    cache_dir = withr::local_tempdir()
+  ))
 })
