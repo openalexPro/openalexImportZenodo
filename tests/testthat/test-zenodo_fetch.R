@@ -249,7 +249,7 @@ test_that("downloads in the earlier layout (folder per interval) are converted",
   dir <- file.path(pf, "raw", "zenodo")
   for (b in c("2023-05", "2024-02", "2024-06")) {
     dir.create(file.path(dir, b), recursive = TRUE)
-    h <- Filter(function(x) substr(x$created, 1, 7) == b, hits3())
+    h <- Filter(function(x) startsWith(x$created, b), hits3())
     arrow::write_parquet(zenodo_records(h), file.path(dir, b, "x_001.parquet"))
   }
   expect_message(

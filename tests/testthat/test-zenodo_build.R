@@ -81,7 +81,7 @@ test_that("the real InvenioRDM record is mapped", {
   }
   a <- w$authorships[[1]]
   expect_equal(a$author_position[1], "first")
-  expect_true(any(!is.na(a$author$orcid)))
+  expect_true(!all(is.na(a$author$orcid)))
   expect_true(any(lengths(lapply(a$institutions, function(x) x$ror)) > 0))
   expect_gt(nrow(w$zenodo_related[[1]]), 0)
 })

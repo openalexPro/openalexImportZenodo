@@ -353,9 +353,7 @@ build_works_sql <- function(name, versions, stats) {
   m <- "r.j.metadata"
   files_public <- "coalesce(r.j.access.files = 'public', false)"
   record_url <- "'https://zenodo.org/records/' || r.id"
-  pdf <- sprintf(
-    "list_filter(map_keys(r.j.files.entries), lambda k: lower(k) LIKE '%%.pdf')[1]"
-  )
+  pdf <- "list_filter(map_keys(r.j.files.entries), lambda k: lower(k) LIKE '%.pdf')[1]"
   lic <- sprintf("lower(%s.rights[1].id)", m)
   json_text <- function(path) {
     sprintf("CAST(json_extract(r.json, '%s') AS VARCHAR)", path)

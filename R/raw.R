@@ -281,10 +281,9 @@ sql_rows_per_file <- function(n) {
 # ---- stored parts ------------------------------------------------------------------------
 # Part folders of `dir` in the layout of `period`.
 stored_parts <- function(dir, period) {
-  grep(
+  grepv(
     label_regex(period),
-    list.dirs(dir, recursive = FALSE, full.names = FALSE),
-    value = TRUE
+    list.dirs(dir, recursive = FALSE, full.names = FALSE)
   )
 }
 
