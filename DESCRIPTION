@@ -14,7 +14,7 @@ URL: https://github.com/openalexPro/openalexImportZenodo
 BugReports: https://github.com/openalexPro/openalexImportZenodo/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Depends: R (>= 4.1)
+Depends: R (>= 4.5)
 Imports:
     arrow,
     DBI,
@@ -22,7 +22,7 @@ Imports:
     duckdb,
     httr2,
     jsonlite,
-    openalexStandard,
+    openalexEcosystemCore,
     stats,
     utils
 Suggests:
@@ -32,7 +32,7 @@ Suggests:
     withr
 Remotes:
     openalexPro/openalexAPI,
-    openalexStandard=openalexPro/openalexPro_Ecosystem/pkg/openalexStandard
+    openalexPro/openalexEcosystemCore
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1
-Config/openalexPro/standard: 0.1
+Config/openalexPro/standard: 0.2

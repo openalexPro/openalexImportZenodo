@@ -14,20 +14,32 @@ zenodo_interval <- function(cfg) cfg$interval %||% "year"
 zenodo_buckets <- function(cfg) {
   interval <- zenodo_interval(cfg)
   if (interval == "all") {
-    return(data.frame(bucket = "all", from = cfg$from %||% NA_character_,
-                      to = cfg$to %||% NA_character_))
+    return(data.frame(
+      bucket = "all",
+      from = cfg$from %||% NA_character_,
+      to = cfg$to %||% NA_character_
+    ))
   }
   day <- \(x) as.Date(substr(x, 1, 10))
   start <- day(cfg$from %||% "2013-01-01")
   end <- day(cfg$to %||% as.character(Sys.Date() + 1))
-  first <- switch(interval,
+  first <- switch(
+    interval,
     week = as.character(start - (as.integer(format(start, "%u")) - 1)),
     month = format(start, "%Y-%m-01"),
-    quarter = sprintf("%s-%02d-01", format(start, "%Y"),
-                      (as.integer(format(start, "%m")) - 1) %/% 3 * 3 + 1),
+    quarter = sprintf(
+      "%s-%02d-01",
+      format(start, "%Y"),
+      (as.integer(format(start, "%m")) - 1) %/% 3 * 3 + 1
+    ),
     year = format(start, "%Y-01-01")
   )
-  step <- c(week = "week", month = "month", quarter = "3 months", year = "year")[[interval]]
+  step <- c(
+    week = "week",
+    month = "month",
+    quarter = "3 months",
+    year = "year"
+  )[[interval]]
   b <- seq(as.Date(first), end, by = step)
   b <- b[b < end]
   data.frame(
@@ -40,10 +52,15 @@ zenodo_buckets <- function(cfg) {
 # Interval label of Zenodo `created` timestamps (or dates):
 # "2024-W09" (ISO week), "2024-03", "2024-Q1", "2024", "all".
 zenodo_bucket_label <- function(x, interval = "month") {
-  switch(interval,
+  switch(
+    interval,
     week = format(as.Date(substr(x, 1, 10)), "%G-W%V"),
     month = substr(x, 1, 7),
-    quarter = paste0(substr(x, 1, 4), "-Q", (as.integer(substr(x, 6, 7)) - 1) %/% 3 + 1),
+    quarter = paste0(
+      substr(x, 1, 4),
+      "-Q",
+      (as.integer(substr(x, 6, 7)) - 1) %/% 3 + 1
+    ),
     year = substr(x, 1, 4),
     all = rep("all", length(x))
   )
@@ -56,9 +73,16 @@ zenodo_bucket_start <- function(label) {
   m <- grepl("^[0-9]{4}-[0-9]{2}$", label)
   q <- grepl("^[0-9]{4}-Q[1-4]$", label)
   y <- grepl("^[0-9]{4}$", label)
-  out[w] <- as.character(zenodo_iso_week_monday(substr(label[w], 1, 4), substr(label[w], 7, 8)))
+  out[w] <- as.character(zenodo_iso_week_monday(
+    substr(label[w], 1, 4),
+    substr(label[w], 7, 8)
+  ))
   out[m] <- paste0(label[m], "-01")
-  out[q] <- sprintf("%s-%02d-01", substr(label[q], 1, 4), (as.integer(substr(label[q], 7, 7)) - 1) * 3 + 1)
+  out[q] <- sprintf(
+    "%s-%02d-01",
+    substr(label[q], 1, 4),
+    (as.integer(substr(label[q], 7, 7)) - 1) * 3 + 1
+  )
   out[y] <- paste0(label[y], "-01-01")
   out
 }
@@ -75,9 +99,13 @@ zenodo_iso_week_monday <- function(year, week) {
 zenodo_overlaps <- function(fine, storage) {
   lo <- \(x) ifelse(is.na(x), "0000-01-01", substr(x, 1, 10))
   hi <- \(x) ifelse(is.na(x), "9999-12-31", substr(x, 1, 10))
-  hit <- vapply(seq_len(nrow(storage)), \(i) {
-    any(lo(fine$from) < hi(storage$to[i]) & hi(fine$to) > lo(storage$from[i]))
-  }, NA)
+  hit <- vapply(
+    seq_len(nrow(storage)),
+    \(i) {
+      any(lo(fine$from) < hi(storage$to[i]) & hi(fine$to) > lo(storage$from[i]))
+    },
+    NA
+  )
   storage$bucket[hit]
 }
 
@@ -85,10 +113,13 @@ zenodo_overlaps <- function(fine, storage) {
 # recheck (`per_run`), the next `per_run` after the last one checked (`last`, kept with
 # the data), in chronological order, starting again at the beginning after the end.
 recheck_select <- function(fine, per_run = NULL, last = NULL) {
-  if (is.null(per_run) || per_run >= nrow(fine)) return(fine)
+  if (is.null(per_run) || per_run >= nrow(fine)) {
+    return(fine)
+  }
   pos <- match(last %||% NA_character_, fine$bucket)
-  if (is.na(pos)) pos <- 0
+  if (is.na(pos)) {
+    pos <- 0
+  }
   idx <- (pos + seq_len(per_run) - 1) %% nrow(fine) + 1
   fine[idx, , drop = FALSE]
 }
-

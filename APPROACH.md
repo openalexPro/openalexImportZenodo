@@ -428,16 +428,16 @@ zenodo_fetch(community = , query = , ids = , ..., select = NULL, project_folder,
                                             # corpus + links, like pro_fetch(): usable after each call
                                             # (the build, zenodo_build(), is internal: decided 2026-11-26)
 zenodo_update(project_folder, name = NULL)  # zenodo_fetch() with the stored arguments
-zenodo_as_corpus(project_folder, out, name = NULL, ...)  # subset export, as policy_as_corpus()
+zenodo_as_corpus(project_folder, output, name = NULL, ...)  # subset export, as policy_as_corpus()
 zenodo_links(project_folder, name = NULL, origin = NULL, target = NULL, link_type = NULL)
                                             # the link table, filtered as /links?filter=…
 zenodo_download_files(project_folder, ids, pattern = "\\.pdf$")  # on request
 ```
 
-Credentials: argument `api_key = zenodo_api_key()` of `zenodo_fetch()` and `zenodo_update()`, as
-`api_key = pro_api_key()` in openalexPro (decided 2026-11-27). `zenodo_api_key()` reads, as
-`pro_api_key()`, the R option `openalexImportZenodo$api_key`, the environment variable
-`openalexImportZenodo.api_key` or the keyring entry `API_zenodo`; `NULL` or `""` = anonymous (25 instead of 100
+Credentials: argument `api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")` of
+`zenodo_fetch()` and `zenodo_update()` (decided 2026-12-02, replaces `zenodo_api_key()`): the
+`api_key` setting names the keyring entry (default `API_zenodo`, change with `eco_set()` or
+`OPENALEXIMPORTZENODO_API_KEY`); `NULL` or `""` = anonymous (25 instead of 100
 per page). The key is used only for the call and never written to `_query.json`. No OpenAlex key
 needed for the import.
 

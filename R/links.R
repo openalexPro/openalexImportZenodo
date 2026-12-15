@@ -11,7 +11,10 @@
 # Relations between versions of one deposit are dropped; a link declared on several
 # versions (or by both sides) is kept once, from the newest declaration.
 build_links <- function(con) {
-  DBI::dbExecute(con, sprintf("
+  DBI::dbExecute(
+    con,
+    sprintf(
+      "
 CREATE TEMP TABLE links AS
 WITH ids AS (
   SELECT id AS recid, conceptrecid FROM rs
@@ -75,13 +78,35 @@ SELECT
                  CASE WHEN flip THEN 'zenodo:' || dep ELSE other END, relation
     ORDER BY version_index DESC NULLS LAST, created DESC) AS rank
 FROM o
-QUALIFY rank = 1", paste(sql_str(link_schemes), collapse = ", ")))
+QUALIFY rank = 1",
+      paste(sql_str(link_schemes), collapse = ", ")
+    )
+  )
 }
 
 # Identifier schemes written as `<scheme>:<identifier>` (STANDARD.md I7, without doi/url,
 # which are written as URLs).
-link_schemes <- c("ark", "arxiv", "bibcode", "ean13", "eissn", "handle", "igsn", "isbn", "issn",
-                  "istc", "lissn", "lsid", "pmid", "purl", "upc", "urn", "w3id", "orcid", "ror")
+link_schemes <- c(
+  "ark",
+  "arxiv",
+  "bibcode",
+  "ean13",
+  "eissn",
+  "handle",
+  "igsn",
+  "isbn",
+  "issn",
+  "istc",
+  "lissn",
+  "lsid",
+  "pmid",
+  "purl",
+  "upc",
+  "urn",
+  "w3id",
+  "orcid",
+  "ror"
+)
 
 #' Links between Zenodo deposits and other works
 #'
@@ -108,19 +133,40 @@ link_schemes <- c("ark", "arxiv", "bibcode", "ean13", "eissn", "handle", "igsn",
 #'   `link_type` may be given short (`"citation"`).
 #' @return A data frame.
 #' @export
-zenodo_links <- function(project_folder, name = NULL, origin = NULL, target = NULL,
-                         link_type = NULL) {
+zenodo_links <- function(
+  project_folder,
+  name = NULL,
+  origin = NULL,
+  target = NULL,
+  link_type = NULL
+) {
   dir <- file.path(project_folder, "links")
-  if (!dir.exists(dir)) stop("No link table in ", project_folder, "; run zenodo_fetch() first.", call. = FALSE)
+  if (!dir.exists(dir)) {
+    stop(
+      "No link table in ",
+      project_folder,
+      "; run zenodo_fetch() first.",
+      call. = FALSE
+    )
+  }
   # ponytail: filtered in R after reading; push filters into arrow if link tables get large
   d <- as.data.frame(dplyr::collect(arrow::open_dataset(dir)))
   keep <- rep(TRUE, nrow(d))
-  if (!is.null(name)) keep <- keep & d$query %in% name
-  if (!is.null(origin)) keep <- keep & d$origin %in% origin
-  if (!is.null(target)) keep <- keep & d$target %in% target
+  if (!is.null(name)) {
+    keep <- keep & d$query %in% name
+  }
+  if (!is.null(origin)) {
+    keep <- keep & d$origin %in% origin
+  }
+  if (!is.null(target)) {
+    keep <- keep & d$target %in% target
+  }
   if (!is.null(link_type)) {
-    lt <- ifelse(grepl("^https?://", link_type), link_type,
-                 paste0("https://openalex.org/link-types/", link_type))
+    lt <- ifelse(
+      grepl("^https?://", link_type),
+      link_type,
+      paste0("https://openalex.org/link-types/", link_type)
+    )
     keep <- keep & d$link_type %in% lt
   }
   d <- d[keep, , drop = FALSE]

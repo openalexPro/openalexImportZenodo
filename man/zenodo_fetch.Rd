@@ -22,7 +22,7 @@ zenodo_fetch(
   versions = NULL,
   stats = NULL,
   parquet_split = NULL,
-  api_key = zenodo_api_key()
+  api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")
 )
 }
 \arguments{
@@ -78,8 +78,11 @@ works (\code{part_0.parquet}, ...; approximate: DuckDB writes rows in groups of 
 deposit that declared them. \verb{raw/} has one folder per period (or per year, for \code{"none"}
 and numbers). \code{NULL}: as last time (first time \code{"none"}).}
 
-\item{api_key}{Zenodo token (no scopes needed); default \code{\link[=zenodo_api_key]{zenodo_api_key()}}. \code{NULL} or
-\code{""}: anonymous. Used only for this call, never stored.}
+\item{api_key}{Zenodo token (no scopes needed). Default: the key in the keyring entry
+named by the \code{api_key} setting (\code{"API_zenodo"}; store it with
+\code{keyring::key_set("API_zenodo")}, choose another entry with
+\code{openalexEcosystemCore::eco_set("openalexImportZenodo", api_key = "<entry>")}).
+\code{NULL} or \code{""}: anonymous. Used only for this call, never stored.}
 }
 \value{
 Invisibly, the corpus and link folders.

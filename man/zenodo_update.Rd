@@ -8,7 +8,7 @@ zenodo_update(
   project_folder,
   name = NULL,
   interval = NULL,
-  api_key = zenodo_api_key()
+  api_key = openalexEcosystemCore::eco_key("openalexImportZenodo")
 )
 }
 \arguments{
